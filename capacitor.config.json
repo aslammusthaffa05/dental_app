@@ -1,0 +1,13 @@
+{
+  "appId": "com.metrodental.app",
+  "appName": "Metro Dental",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "url": "https://YOUR-SITE.vercel.app",
+    "allowNavigation": ["*.razorpay.com", "*.clerk.accounts.dev", "*.clerk.com", "*.clerk.services"]
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

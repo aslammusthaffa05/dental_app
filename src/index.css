@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  body {
+    @apply overflow-x-hidden bg-background font-sans text-foreground antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif tracking-tight;
+  }
+  * {
+    @apply border-border;
+  }
+  ::selection {
+    @apply bg-brand-200 text-ink-900;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ---- buttons (sharp, uppercase - Metro style) ---- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.1em]
+      transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary
+      focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-primary-foreground hover:bg-brand-700 active:scale-[.98];
+  }
+  .btn-accent {
+    @apply btn bg-coral-500 text-white hover:bg-coral-600 active:scale-[.98];
+  }
+  .btn-outline {
+    @apply btn border border-border bg-white text-foreground hover:border-primary hover:text-primary;
+  }
+  .btn-ghost {
+    @apply btn text-ink-700 hover:bg-secondary hover:text-primary;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+  .btn-sm {
+    @apply px-3.5 py-1.5 text-[11px];
+  }
+
+  /* ---- form fields / cards used by shop, checkout, admin ---- */
+  .input {
+    @apply w-full border border-input bg-white px-4 py-2.5 text-sm text-foreground
+      placeholder:text-ink-300 transition focus:border-primary focus:outline-none focus:ring-2
+      focus:ring-primary/20 disabled:bg-secondary;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground;
+  }
+  .card {
+    @apply border border-border bg-card shadow-card;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-muted-foreground;
+  }
+
+  /* ---- Metro marketing helpers ---- */
+  .section-label {
+    @apply text-xs uppercase tracking-[0.3em] text-muted-foreground;
+  }
+  .page-hero-title {
+    @apply mt-8 max-w-5xl text-pretty font-serif text-4xl font-light leading-[0.95] tracking-[-0.02em] text-foreground md:text-7xl lg:text-8xl;
+  }
+  .section-title {
+    @apply max-w-4xl text-pretty font-serif text-3xl font-light leading-[1.1] tracking-[-0.01em] text-foreground sm:text-4xl md:text-5xl lg:text-6xl;
+  }
+}
+
+@keyframes whatsappPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.38); }
+  50% { box-shadow: 0 0 0 16px rgb(37 211 102 / 0); }
+}
+
+@keyframes testimonialMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.whatsapp-pulse {
+  animation: whatsappPulse 2s ease-in-out infinite;
+}
+
+.testimonial-track {
+  animation: testimonialMarquee 32s linear infinite;
+}
+.testimonial-track:hover {
+  animation-play-state: paused;
+}
