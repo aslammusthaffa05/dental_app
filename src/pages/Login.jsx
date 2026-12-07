@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
+import { Capacitor } from '@capacitor/core'
 import { SignIn, useClerk } from '@clerk/react'
 import { useAuth } from '../context/AuthContext'
 import { Spinner } from '../components/ui'
@@ -59,7 +60,14 @@ function ClerkLogin() {
       text="Sign in to keep your orders and appointments in one calm, convenient place."
       bullets={['Track your orders', 'Fast, secure checkout', 'Clinic staff: use the login your clinic admin gave you']}
     >
-      <SignIn routing="path" path="/login" signUpUrl="/register" fallbackRedirectUrl="/login" appearance={clerkAppearance} />
+      <SignIn
+        routing="path"
+        path="/login"
+        signUpUrl="/register"
+        fallbackRedirectUrl="/login"
+        forceRedirectUrl={Capacitor.isNativePlatform() ? 'com.metrodental.app://oauth-callback' : undefined}
+        appearance={clerkAppearance}
+      />
     </AuthShell>
   )
 }

@@ -4,8 +4,13 @@
   "webDir": "dist",
   "server": {
     "androidScheme": "https",
-    "url": "https://YOUR-SITE.vercel.app",
-    "allowNavigation": ["*.razorpay.com", "*.clerk.accounts.dev", "*.clerk.com", "*.clerk.services"]
+    "url": "https://dental-app-liard-zeta.vercel.app",
+    "allowNavigation": [
+      "*.razorpay.com",
+      "*.clerk.accounts.dev",
+      "*.clerk.com",
+      "*.clerk.services"
+    ]
   },
   "android": {
     "allowMixedContent": false

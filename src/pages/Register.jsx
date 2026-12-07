@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Navigate } from 'react-router-dom'
+import { Capacitor } from '@capacitor/core'
 import { SignUp } from '@clerk/react'
 import { useAuth } from '../context/AuthContext'
 import { Spinner } from '../components/ui'
@@ -25,7 +26,14 @@ export default function Register() {
       text="Create an account to order dental products, track deliveries and keep everything connected to your care."
       bullets={['Gentle, precise dental care', 'Simple online ordering', 'One account for every clinic']}
     >
-      <SignUp routing="path" path="/register" signInUrl="/login" fallbackRedirectUrl="/login" appearance={clerkAppearance} />
+      <SignUp
+        routing="path"
+        path="/register"
+        signInUrl="/login"
+        fallbackRedirectUrl="/login"
+        forceRedirectUrl={Capacitor.isNativePlatform() ? 'com.metrodental.app://oauth-callback' : undefined}
+        appearance={clerkAppearance}
+      />
     </AuthShell>
   )
 }

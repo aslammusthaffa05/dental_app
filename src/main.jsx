@@ -1,6 +1,9 @@
 import { StrictMode } from 'react'
+import { useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, useNavigate } from 'react-router-dom'
+import { App } from '@capacitor/app'
+import { Capacitor } from '@capacitor/core'
 import { ClerkProvider } from '@clerk/react'
 import { Toaster } from 'react-hot-toast'
 import App from './App'
@@ -11,6 +14,46 @@ import { DEMO } from './lib/demo'
 import './index.css'
 
 const publishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
+
+function AppUrlListener() {
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return
+
+    let active = true
+    let removeListener
+    const handleUrl = (value) => {
+      try {
+        const url = new URL(value)
+        if (url.protocol !== 'com.metrodental.app:' || url.hostname !== 'oauth-callback') return
+        navigate(`/${url.search}${url.hash}`, { replace: true })
+      } catch (error) {
+        console.error('Unable to handle the app sign-in callback URL.', error)
+      }
+    }
+
+    App.addListener('appUrlOpen', ({ url }) => handleUrl(url))
+      .then((listener) => {
+        if (active) removeListener = () => listener.remove()
+        else listener.remove()
+      })
+      .catch((error) => console.error('Unable to listen for app sign-in callback URLs.', error))
+
+    App.getLaunchUrl()
+      .then((launch) => {
+        if (active && launch?.url) handleUrl(launch.url)
+      })
+      .catch((error) => console.error('Unable to read the app launch URL.', error))
+
+    return () => {
+      active = false
+      removeListener?.()
+    }
+  }, [navigate])
+
+  return null
+}
 
 // Lets Clerk move between pages without a full reload
 function WithClerk({ children }) {
@@ -30,6 +73,7 @@ function WithClerk({ children }) {
 
 const content = (
   <CartProvider>
+    <AppUrlListener />
     <App />
     <Toaster position="top-center" toastOptions={{ duration: 3500, style: { fontSize: '14px', borderRadius: '0px' } }} />
   </CartProvider>
