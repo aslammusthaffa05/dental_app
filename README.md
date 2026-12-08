@@ -45,6 +45,9 @@ npm run android:add                               # first time only (needs Andro
 npm run android:sync                              # after every change
 npm run android:open                              # opens Android Studio -> Build -> Generate Signed Bundle (.aab)
 ```
+The Android add/sync commands register the `com.metrodental.app://oauth-callback` deep link
+used by Clerk, so Google sign-in can return from Chrome to the app. Rebuild and reinstall the
+APK after syncing for this change to take effect.
 Why the app opens the live site: Clerk production keys only work on your real domain, so loading
 the site inside the app is the most reliable way to keep login working.
 

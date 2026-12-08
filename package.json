@@ -13,8 +13,8 @@
     "db:clinic": "node --env-file=.env scripts/migrate-clinic.js",
     "set-role": "node --env-file=.env scripts/set-role.js",
     "cap:url": "node scripts/set-server-url.js",
-    "android:add": "npm run build && cap add android",
-    "android:sync": "npm run build && cap sync android",
+    "android:add": "npm run build && cap add android && node scripts/configure-android-deep-link.js",
+    "android:sync": "npm run build && cap sync android && node scripts/configure-android-deep-link.js",
     "android:open": "cap open android",
     "demo:seed": "node --env-file=.env scripts/seed-demo.js"
   },

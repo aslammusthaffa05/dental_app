@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, useNavigate } from 'react-router-dom'
-import { App } from '@capacitor/app'
+import { App as CapacitorApp } from '@capacitor/app'
 import { Capacitor } from '@capacitor/core'
 import { ClerkProvider } from '@clerk/react'
 import { Toaster } from 'react-hot-toast'
@@ -33,14 +33,14 @@ function AppUrlListener() {
       }
     }
 
-    App.addListener('appUrlOpen', ({ url }) => handleUrl(url))
+    CapacitorApp.addListener('appUrlOpen', ({ url }) => handleUrl(url))
       .then((listener) => {
         if (active) removeListener = () => listener.remove()
         else listener.remove()
       })
       .catch((error) => console.error('Unable to listen for app sign-in callback URLs.', error))
 
-    App.getLaunchUrl()
+    CapacitorApp.getLaunchUrl()
       .then((launch) => {
         if (active && launch?.url) handleUrl(launch.url)
       })
