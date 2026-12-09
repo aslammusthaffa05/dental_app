@@ -16,8 +16,6 @@ import './index.css'
 const publishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
 
 function AppUrlListener() {
-  const navigate = useNavigate()
-
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return
 
@@ -27,7 +25,8 @@ function AppUrlListener() {
       try {
         const url = new URL(value)
         if (url.protocol !== 'com.metrodental.app:' || url.hostname !== 'oauth-callback') return
-        navigate(`/${url.search}${url.hash}`, { replace: true })
+        // Full reload (not navigate) so Clerk reads the sign-in token that Chrome handed back in the link
+        window.location.replace(`/${url.search}${url.hash}`)
       } catch (error) {
         console.error('Unable to handle the app sign-in callback URL.', error)
       }
@@ -50,7 +49,7 @@ function AppUrlListener() {
       active = false
       removeListener?.()
     }
-  }, [navigate])
+  }, [])
 
   return null
 }
