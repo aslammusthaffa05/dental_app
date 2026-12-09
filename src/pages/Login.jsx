@@ -65,7 +65,7 @@ function ClerkLogin() {
         path="/login"
         signUpUrl="/register"
         fallbackRedirectUrl="/login"
-        forceRedirectUrl={Capacitor.isNativePlatform() ? 'com.metrodental.app://oauth-callback' : undefined}
+        forceRedirectUrl={Capacitor.isNativePlatform() ? `${window.location.origin}/app-handoff` : undefined}
         appearance={clerkAppearance}
       />
     </AuthShell>

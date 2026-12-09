@@ -10,6 +10,7 @@ import { verifyWebhookSignature } from './razorpay.js'
 import { allowed } from './roles.js'
 import { DEMO_ENABLED, demoUsers } from './demo.js'
 import { ApiError } from './util.js'
+import { createAppTicket } from './auth.js'
 
 /**
  * The whole REST API in one place.
@@ -47,6 +48,12 @@ const routes = [
       id: user.id, name: user.name, email: user.email, phone,
       role: user.role, clinicIds: user.clinicIds, primaryClinicId: user.primaryClinicId,
     }
+  }],
+
+  // After Google login in Chrome: gives the Android app a short one-time ticket so it can sign in too
+  ['POST', /^\/api\/auth\/app-ticket$/, 'user', async ({ user }) => {
+    if (user.role === 'DISABLED') throw new ApiError(403, 'Access denied')
+    return { ticket: await createAppTicket(user.id) }
   }],
 
   // ---------------- shop (customers) ----------------

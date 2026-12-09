@@ -15,6 +15,22 @@ import './index.css'
 
 const publishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
 
+// Signs the app in with the one-time ticket that Chrome handed over after Google login
+async function signInWithTicket(ticket) {
+  try {
+    for (let i = 0; i < 50 && !window.Clerk?.loaded; i++) await new Promise((r) => setTimeout(r, 200))
+    const clerk = window.Clerk
+    if (!clerk?.loaded) throw new Error('Clerk did not load')
+    const attempt = await clerk.client.signIn.create({ strategy: 'ticket', ticket })
+    if (attempt.status !== 'complete') throw new Error('Sign-in not complete')
+    await clerk.setActive({ session: attempt.createdSessionId })
+    window.location.replace('/')
+  } catch (error) {
+    console.error('App sign-in failed.', error)
+    window.location.replace('/login')
+  }
+}
+
 function AppUrlListener() {
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return
@@ -25,8 +41,9 @@ function AppUrlListener() {
       try {
         const url = new URL(value)
         if (url.protocol !== 'com.metrodental.app:' || url.hostname !== 'oauth-callback') return
-        // Full reload (not navigate) so Clerk reads the sign-in token that Chrome handed back in the link
-        window.location.replace(`/${url.search}${url.hash}`)
+        const ticket = url.searchParams.get('ticket')
+        if (ticket) signInWithTicket(ticket)
+        else window.location.replace('/')
       } catch (error) {
         console.error('Unable to handle the app sign-in callback URL.', error)
       }

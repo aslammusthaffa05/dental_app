@@ -15,6 +15,7 @@ import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import AppHandoff from './pages/AppHandoff'
 import MyOrders from './pages/MyOrders'
 import OrderDetail from './pages/OrderDetail'
 import NotFound from './pages/NotFound'
@@ -53,6 +54,7 @@ export default function App() {
           <Route path="contact" element={<Contact />} />
           <Route path="login/*" element={<Login />} />
           <Route path="register/*" element={<Register />} />
+          <Route path="app-handoff" element={<AppHandoff />} />
 
           {/* customers only: staff and admins are sent to their own area */}
           <Route element={<BlockAdmin />}>

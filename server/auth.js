@@ -79,5 +79,12 @@ export async function getUserFromRequest(req) {
   return user
 }
 
+/** One-time ticket (valid 2 minutes) that lets the Android app sign in as this user after Google login in Chrome. */
+export async function createAppTicket(userId) {
+  clerk ??= createClerkClient({ secretKey: process.env.CLERK_SECRET_KEY })
+  const t = await clerk.signInTokens.createSignInToken({ userId, expiresInSeconds: 120 })
+  return t.token
+}
+
 /** Forget a cached user (used right after an admin switches an account on or off). */
 export const forgetUser = (userId) => cache.delete(userId)
